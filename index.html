@@ -271,7 +271,7 @@ footer.foot {
   <hr class="rule">
 
   <section class="block" id="sec-methodology">
-    <p class="lede">Ten target output lengths (16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192 tokens), ten repeats each, for 100 forced-length generations in total, one request at a time (bs=1). Input length is fixed at 62 tokens on every request. Timing comes from a monotonic wall clock on the host, read immediately before each blocking call into the engine's decode step, so consecutive timestamps bracket the full wall-clock cost of one decode step. The engine was driven directly, one call at a time, with exactly one request resident at every step.</p>
+    <p class="lede">Ten target output lengths (16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192 tokens), ten repeats each, for 100 forced-length generations in total, one request at a time (bs=1). Input length is fixed at 62 tokens on every request.</p>
   </section>
 
   <section class="block" id="sec-raw">
