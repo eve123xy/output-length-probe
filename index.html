@@ -261,7 +261,7 @@ footer.foot {
 <div class="wrap">
 
   <div class="eyebrow">Output-length sweep &middot; Llama-3.3-70B-Instruct-AWQ &middot; single H100, bs=1</div>
-  <p class="dek">A 100-run sweep, one request at a time: ten target output lengths from 16 to 8,192 tokens, ten repeats each, every generation forced to hit its target length exactly against the same ~62-token prompt reused verbatim on every request, at temperature 0.8, with per-token arrival times captured by driving the inference engine's decode loop directly, one step at a time.</p>
+  <p class="dek">A 100-run sweep, one request at a time: input length fixed at 62 tokens on every request, ten target output lengths from 16 to 8,192 tokens, ten repeats each, every generation forced to hit its target length exactly, at temperature 0.8, with per-token arrival times captured by driving the inference engine's decode loop directly, one step at a time.</p>
   <div class="meta-chips">
     <span class="chip">model: meta-llama/Llama-3.3-70B-Instruct (AWQ-Marlin)</span>
     <span class="chip">GPU: 1&times; H100, TP1</span>
@@ -271,7 +271,7 @@ footer.foot {
   <hr class="rule">
 
   <section class="block" id="sec-methodology">
-    <p class="lede">Ten target output lengths (16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192 tokens), ten repeats each, for 100 forced-length generations in total, one request at a time (bs=1) against the same ~62-token prompt reused verbatim. Timing comes from a monotonic wall clock on the host, read immediately before each blocking call into the engine's decode step, so consecutive timestamps bracket the full wall-clock cost of one decode step. The engine was driven directly, one call at a time, with exactly one request resident at every step.</p>
+    <p class="lede">Ten target output lengths (16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192 tokens), ten repeats each, for 100 forced-length generations in total, one request at a time (bs=1). Input length is fixed at 62 tokens on every request. Timing comes from a monotonic wall clock on the host, read immediately before each blocking call into the engine's decode step, so consecutive timestamps bracket the full wall-clock cost of one decode step. The engine was driven directly, one call at a time, with exactly one request resident at every step.</p>
   </section>
 
   <section class="block" id="sec-raw">
